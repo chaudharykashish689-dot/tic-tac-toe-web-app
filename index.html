@@ -1,0 +1,76 @@
+<!DOCTYPE HTML>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<title> Tic Tac Toe| prodigy Infotech</title>
+	<style>
+	*{
+	margin:0;
+	padding:0;
+	}
+	body{
+	text-align:center;
+	font-family:Arial;
+	}
+	.board{
+	width:300px;
+	margin:auto;
+	display:grid;
+	grid-template-columns:repeat(3,1fr);
+	}
+	.box{
+	width:100px;
+	height:100px;
+	font-size:30px;
+	cursor:pointer;
+	}
+</style>
+</head>
+<body>
+		<h1>Tic Tac Toe</h1>
+		<div class="board">
+			<button class="box"></button>
+			<button class="box"></button>
+			<button class="box"></button>
+			<button class="box"></button>
+			<button class="box"></button>
+			<button class="box"></button>
+			<button class="box"></button>
+			<button class="box"></button>
+			<button class="box"></button>
+		</div>
+			<p id="result"></p>
+<script>
+	let boxes=document.querySelectorAll(".box");
+	let turn="X";
+	let result=document.getElementById("result");
+	
+	boxes.forEach(box =>{
+		box.addEventListener("click",()=>{
+			if(box.innerText===""){
+				box.innerText=turn;
+				checkWin();
+				turn=turn === "X" ? "O" : "X";		
+			}
+		});
+	})
+	
+	function checkWin(){
+		let wins = [
+			[0,1,2],[3,4,5],[6,7,8],
+			[0,3,6],[1,4,7],[2,5,8],
+			[0,4,8],[2,4,6]
+		];
+		wins.forEach(p =>{
+			let a=boxes[p[0]].innerText;
+			let b=boxes[p[1]].innerText;
+			let c=boxes[p[2]].innerText;
+			
+			if(a !== "" && a=== b&& b === c){
+				result.innerText = a + "wins!";
+			}
+	});
+	}
+</script>
+</body>
+</html>
